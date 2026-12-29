@@ -5,7 +5,7 @@ Fully seamless OmniWM (or Aerospace) + Wezterm + Neovim config on MacOS.
 ## Requirements
 
 - [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
-- [OmniWM](https://github.com/OmniNull/OmniWM), or [Aerospace ](https://github.com/nickolay-krets/aerospace) (see [Using Aerospace](#using-aerospace))
+- [OmniWM](https://github.com/OmniNull/OmniWM), or [Aerospace ](https://github.com/nikitabobko/AeroSpace) (see [Using Aerospace](#using-aerospace))
 - [WezTerm](https://wezterm.org/)
 - [Neovim ](https://neovim.io/)
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim#install)
