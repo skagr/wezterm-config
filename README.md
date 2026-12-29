@@ -17,7 +17,7 @@ Fully seamless OmniWM (or Aerospace) + Wezterm + Neovim config on MacOS.
 
 ### Seamless navigation between splits
 
-One set of keybinds moves between Neovim windows, Wezterm panes, OmniWM windows 
+One set of keybinds (`Ctrl+H/J/K/L`) changes focus between Neovim windows, Wezterm panes, OmniWM windows 
 
 ### Opacity toggle
 
