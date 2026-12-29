@@ -1,11 +1,11 @@
-Fully seamless Aerospace + Wezterm + Neovim config on MacOS.
+Fully seamless OmniWM (or Aerospace) + Wezterm + Neovim config on MacOS.
 
 ![](screenshot.png)
 
 ## Requirements
 
 - [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
-- [Aerospace ](https://github.com/nikitabobko/AeroSpace)
+- [OmniWM](https://github.com/OmniNull/OmniWM), or [Aerospace ](https://github.com/nikitabobko/AeroSpace) (see [Using Aerospace](#using-aerospace))
 - [WezTerm](https://wezterm.org/)
 - [Neovim ](https://neovim.io/)
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim#install)
@@ -17,7 +17,7 @@ Fully seamless Aerospace + Wezterm + Neovim config on MacOS.
 
 ### Seamless navigation between splits
 
-One set of keybinds moves between Neovim windows, Wezterm panes, Aerospace windows 
+One set of keybinds (`Ctrl+H/J/K/L`) changes focus between Neovim windows, Wezterm panes, OmniWM windows 
 
 ### Opacity toggle
 
@@ -55,7 +55,7 @@ Based on [wezthemes](https://github.com/CheikhNaro/wezthemes)
 
 Smart split: create a vertical or horizontal split depending on the current pane's shape.
 
-Smart split navigation: if in Neovim, pass commands through; otherwise navigate WezTerm panes. At the edge of the pane layout, falls through to Aerospace to focus the neighboring window.
+Smart split navigation: if in Neovim, pass commands through; otherwise navigate WezTerm panes. At the edge of the pane layout, falls through to OmniWM to focus the neighboring window.
 
 Keybind to open `wezterm.lua`: in [ chezmoi ](https://www.chezmoi.io/) if present, `$EDITOR` otherwise
 
@@ -104,15 +104,19 @@ Configure Neovim to use `$NVIM_THEME` (example for LazyVim):
 
 Install [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim#install)
 
-- Example config in `/nvim`
+- Example config in `/nvim`. Includes a workaround for leaving Neovim from the Snacks explorer, where smart-splits doesn't call `at_edge`
 
-Disable Aerospace `Ctrl+HJKL` keybinds, Karabiner will handle window focus.
-
-- Example config in `/aerospace`
+Turn on **Enable IPC** in OmniWM (Settings → Advanced), or set `ipcEnabled = true` in `~/.config/omniwm/settings.luau`. It is off by default and `omniwmctl` needs it.
 
 Set up `CTRL+HJKL` in Karabiner Elements to change window focus if Wezterm is not the frontmost app, otherwise pass through.
 
-- Key modification in `/karabiner`
+- Key modification in `/karabiner`, with one profile for OmniWM and one for Aerospace
+
+#### Using Aerospace
+
+- Select the Aerospace profile in Karabiner
+- Replace `omniwmctl command focus` with `aerospace focus` in `wezterm/wezterm.lua` and `nvim/lua/plugins/smart-splits.lua` (the arguments are separate strings)
+- Disable Aerospace `Ctrl+HJKL` keybinds, Karabiner will handle window focus. Example config in `/aerospace`
 
 ## Keybinds
 
@@ -163,7 +167,7 @@ In theme picker:
 
 ### Navigation
 
-These keys are forwarded by Wezterm to Neovim when the active pane is running nvim, otherwise they navigate WezTerm panes. At the edge of the pane layout, focus moves to the neighboring Aerospace window. If Wezterm is *not* the active app, Karabiner handles window focus changes with the same `Ctrl+H/J/K/L` keybinds.
+These keys are forwarded by Wezterm to Neovim when the active pane is running nvim, otherwise they navigate WezTerm panes. At the edge of the pane layout, focus moves to the neighboring OmniWM window. If Wezterm is *not* the active app, Karabiner handles window focus changes with the same `Ctrl+H/J/K/L` keybinds.
 
 
 | Keys | Action |

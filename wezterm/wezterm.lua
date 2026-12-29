@@ -245,7 +245,7 @@ local function split_nav(resize_or_move, mods, key, dir)
 						end
 					end
 					if at_edge then
-						wezterm.run_child_process({ "/opt/homebrew/bin/aerospace", "focus", dir:lower() })
+						wezterm.run_child_process({ "/opt/homebrew/bin/omniwmctl", "command", "focus", dir:lower() })
 					else
 						win:perform_action({ ActivatePaneDirection = dir }, pane)
 					end
