@@ -1,3 +1,21 @@
+local function focus_window(direction)
+  vim.fn.system({ "/opt/homebrew/bin/omniwmctl", "command", "focus", direction })
+end
+
+-- smart-splits never calls at_edge from embedded floats such as the Snacks
+-- explorer, so hand over to OmniWM here when one sits at the screen edge.
+local function move(direction)
+  local utils = require("smart-splits.utils")
+  if utils.is_embedded_floating_window() and utils.is_floating_window_at_screen_edge(nil, direction) then
+    local mux = require("smart-splits.mux").get()
+    if not mux or mux.current_pane_at_edge(direction) then
+      focus_window(direction)
+      return
+    end
+  end
+  require("smart-splits")["move_cursor_" .. direction]()
+end
+
 return {
   {
     "mrjones2014/smart-splits.nvim",
@@ -10,7 +28,7 @@ return {
       ignored_filetypes = { "snacks_explorer", "NvimTree", "neo-tree" },
       default_amount = 3,
       at_edge = function(ctx)
-        vim.fn.system("/opt/homebrew/bin/aerospace focus " .. ctx.direction)
+        focus_window(ctx.direction)
       end,
       float_win_behavior = "previous",
       move_cursor_same_row = false,
@@ -57,28 +75,28 @@ return {
       {
         "<C-h>",
         function()
-          require("smart-splits").move_cursor_left()
+          move("left")
         end,
         desc = "Move to Left Split",
       },
       {
         "<C-j>",
         function()
-          require("smart-splits").move_cursor_down()
+          move("down")
         end,
         desc = "Move to Below Split",
       },
       {
         "<C-k>",
         function()
-          require("smart-splits").move_cursor_up()
+          move("up")
         end,
         desc = "Move to Above Split",
       },
       {
         "<C-l>",
         function()
-          require("smart-splits").move_cursor_right()
+          move("right")
         end,
         desc = "Move to Right Split",
       },
